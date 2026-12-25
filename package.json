@@ -1,0 +1,77 @@
+{
+  "name": "dsh-spellkit",
+  "version": "3.0.0",
+  "description": "Local Russian & English spell checking, T9 and autocomplete for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "Maximalist1x",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maximalist1x/dsh-spellkit.git"
+  },
+  "homepage": "https://github.com/Maximalist1x/dsh-spellkit#readme",
+  "bugs": {
+    "url": "https://github.com/Maximalist1x/dsh-spellkit/issues"
+  },
+  "type": "module",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "deepseek",
+    "plugin",
+    "bundle",
+    "spellcheck",
+    "spelling",
+    "spellkit",
+    "t9",
+    "autocomplete",
+    "russian",
+    "english",
+    "orthography",
+    "орфография"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "src",
+    "assets",
+    "tools",
+    "tests",
+    "icon.svg",
+    "THIRD_PARTY_EN_DICTIONARY_LICENSE.txt",
+    "README.md",
+    "LICENSE",
+    "LICENSES.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
