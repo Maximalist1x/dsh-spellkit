@@ -1,5 +1,7 @@
 # SpellKit
 
+English | [Русский](README.ru.md)
+
 <p align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/icon-180.png" alt="SpellKit icon" width="96"></p>
 
 **SpellKit** is a DeepSeek Harness bundle that checks **Russian and English**
@@ -20,6 +22,12 @@ message input.
 Two more optional **autocomplete** switches (also off by default) show a small
 list of likely words after three typed letters and let Enter or Tab accept the
 highlighted completion. Autocomplete and T9 can be enabled at the same time.
+
+## Demo
+
+<p align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo.gif" alt="Animated illustrative demo: T9 autocorrects карова to корова, autocomplete opens after three letters, and Ctrl+Alt+V shows the status of every option" width="760"></p>
+
+<p align="center"><em>Illustrative animation — not a capture of a specific DSH window. <a href="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo-preview.png">Still frame</a>.</em></p>
 
 ## UI previews
 
@@ -50,8 +58,8 @@ The bundle is a DSH plugin package named **`dsh-spellkit`**. Repository:
 | Route | What to do |
 |---|---|
 | Local folder | **Plugins → Add plugin**, then specify the absolute path to this `dsh-spellkit` folder. The Plugin Manager links the checkout, so later edits to the bundle are picked up after recomposition. |
-| Release tarball | download `dsh-spellkit-3.0.0.tgz` and install it with target `file:<path>/dsh-spellkit-3.0.0.tgz` |
-| npm registry | `dsh-spellkit@3.0.0` |
+| Release tarball | download `dsh-spellkit-3.0.2.tgz` and install it with target `file:<path>/dsh-spellkit-3.0.2.tgz` |
+| npm registry | `dsh-spellkit@3.0.2` |
 
 When the bundle is enabled, a plugin row and details page named **SpellKit**
 appear in **Plugins**. If a previous spell-check bundle is still installed,
