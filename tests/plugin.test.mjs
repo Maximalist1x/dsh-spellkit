@@ -30,7 +30,7 @@ async function makeEngine(language, extraWords = []) {
 test('package, patch and display metadata use the SpellKit name', async () => {
   const pkg = JSON.parse(await read('package.json'))
   assert.equal(pkg.name, 'dsh-spellkit')
-  assert.equal(pkg.version, '3.0.2')
+  assert.equal(pkg.version, '3.0.3')
   assert.equal(pkg.repository.url, 'git+https://github.com/Maximalist1x/dsh-spellkit.git')
 
   const patch = await read('cordis.patch.yml')
@@ -73,8 +73,14 @@ test('Plugin Market screenshots and raster icons are present and listed', async 
   assert.match(ru, /demo\.gif/)
   const gif = await readFile(new URL('assets/demo.gif', packageUrl))
   assert.equal(gif.subarray(0, 6).toString('ascii'), 'GIF89a')
+  const gifEn = await readFile(new URL('assets/demo-en.gif', packageUrl))
+  assert.equal(gifEn.subarray(0, 6).toString('ascii'), 'GIF89a')
   const still = await readFile(new URL('assets/demo-preview.png', packageUrl))
   assert.deepEqual([...still.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
+  const stillEn = await readFile(new URL('assets/demo-en-preview.png', packageUrl))
+  assert.deepEqual([...stillEn.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
+  assert.match(await read('README.md'), /English-only setup/)
+  assert.match(await read('README.md'), /demo-en\.gif/)
 })
 
 test('the tokenizer separates Russian and English words and ignores mixed-script tokens', () => {

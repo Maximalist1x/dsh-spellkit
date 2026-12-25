@@ -25,9 +25,9 @@ highlighted completion. Autocomplete and T9 can be enabled at the same time.
 
 ## Demo
 
-<p align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo.gif" alt="Animated illustrative demo: T9 autocorrects карова to корова, autocomplete opens after three letters, and Ctrl+Alt+V shows the status of every option" width="760"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo-en.gif" alt="Animated illustrative demo: T9 autocorrects helo to hello, autocomplete opens after three letters, and Ctrl+Alt+V shows the status of every option" width="760"></p>
 
-<p align="center"><em>Illustrative animation — not a capture of a specific DSH window. <a href="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo-preview.png">Still frame</a>.</em></p>
+<p align="center"><em>Illustrative animation — not a capture of a specific DSH window. <a href="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/demo-en-preview.png">Still frame</a>. The Russian demo and README are <a href="README.ru.md">here</a>.</em></p>
 
 ## UI previews
 
@@ -58,8 +58,8 @@ The bundle is a DSH plugin package named **`dsh-spellkit`**. Repository:
 | Route | What to do |
 |---|---|
 | Local folder | **Plugins → Add plugin**, then specify the absolute path to this `dsh-spellkit` folder. The Plugin Manager links the checkout, so later edits to the bundle are picked up after recomposition. |
-| Release tarball | download `dsh-spellkit-3.0.2.tgz` and install it with target `file:<path>/dsh-spellkit-3.0.2.tgz` |
-| npm registry | `dsh-spellkit@3.0.2` |
+| Release tarball | download `dsh-spellkit-3.0.3.tgz` and install it with target `file:<path>/dsh-spellkit-3.0.3.tgz` |
+| npm registry | `dsh-spellkit@3.0.3` |
 
 When the bundle is enabled, a plugin row and details page named **SpellKit**
 appear in **Plugins**. If a previous spell-check bundle is still installed,
@@ -123,6 +123,18 @@ The plugin UI follows the Harness locale: English is the fallback, and the
 Russian and Chinese dictionaries are selected when that interface language is
 active. The static plugin title is **SpellKit** in all languages.
 
+### English-only setup
+
+SpellKit works as an English-only tool without any code changes:
+
+1. Open **Plugins → SpellKit**.
+2. Under **Spell-check languages**, turn **Russian** off and leave **English** on.
+3. **T9: English** is already on by default. If you want word suggestions, turn
+   on **Autocomplete: English**.
+
+The Russian checker, T9 and autocomplete then stay out of the way. The shared
+user dictionary and the English technical allowlist continue to work as usual.
+
 ### Hotkeys and status
 
 The **Hotkeys** section is at the bottom of the SpellKit settings page. All
@@ -130,6 +142,9 @@ shortcuts are configurable: click a shortcut button and press the new
 combination. Escape cancels recording; Backspace/Delete without modifiers clears
 the shortcut (disables that action); the Reset button restores the default.
 Conflicts with another SpellKit action are rejected.
+
+Shortcuts apply to a whole feature, not to one language: `Ctrl+Alt+V`, for
+example, shows both RU and EN in the same status card.
 
 Defaults:
 

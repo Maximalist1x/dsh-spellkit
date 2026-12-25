@@ -1,6 +1,6 @@
 {
   "name": "dsh-spellkit",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "description": "Local Russian & English spell checking, T9 and autocomplete for DeepSeek Harness.",
   "license": "MIT",
   "author": "Maximalist1x",
