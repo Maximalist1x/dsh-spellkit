@@ -1,0 +1,89 @@
+name: Bug report / Сообщение об ошибке
+description: Report a wrong underline, T9 correction, autocomplete or hotkey issue. / Сообщите об ошибке проверки, Т9, автодополнения или горячих клавиш.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve SpellKit! Please include the word, language, version and what happened.
+
+        Спасибо, что помогаете улучшить SpellKit! Укажите слово, язык, версию и что произошло.
+
+  - type: input
+    id: word
+    attributes:
+      label: Word or phrase / Слово или фраза
+      description: The word that was flagged, missed or changed. / Слово, которое подчеркнули, пропустили или изменили.
+      placeholder: "жераф / helo"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / Язык
+      options:
+        - Русский
+        - English
+        - Оба / Both
+        - Не уверен / Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: SpellKit version / Версия SpellKit
+      description: The version is shown in Plugins → SpellKit. / Версия указана в Plugins → SpellKit.
+      placeholder: "3.0.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Область
+      options:
+        - Spell check / Проверка орфографии
+        - T9 autocorrect / Т9
+        - Autocomplete / Автодополнение
+        - Hotkeys / Горячие клавиши
+        - Settings / Настройки
+        - Other / Другое
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Ожидаемое поведение
+      description: What should have happened? / Что должно было произойти?
+      placeholder: "«жераф» should stay unchanged / «жераф» не должен меняться"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / Что произошло
+      description: What happened instead? / Что произошло на самом деле?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Как повторить
+      description: Optional / Необязательно
+      placeholder: |
+        1. Open Plugins → SpellKit
+        2. Type ...
+        3. Press ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context / Дополнительно
+      description: Screenshots, settings or DSH version / Скриншоты, настройки или версия DSH
+    validations:
+      required: false

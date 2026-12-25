@@ -48,6 +48,14 @@
 Эти же пять PNG перечислены в [`screenshots.json`](screenshots.json) для
 витрины Plugin Market. Файл лежит рядом с `package.json`.
 
+## Обратная связь
+
+Нашли слово, которое не должно подчёркиваться, пропущенную опечатку или
+неудачное автоисправление Т9?
+[Сообщите об ошибке](https://github.com/Maximalist1x/dsh-spellkit/issues/new/choose):
+укажите слово, язык, версию SpellKit (Plugins → SpellKit), что ожидалось и что
+произошло.
+
 ## Установка
 
 Пакет DSH называется **`dsh-spellkit`**. Репозиторий:

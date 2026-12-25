@@ -81,6 +81,16 @@ test('Plugin Market screenshots and raster icons are present and listed', async 
   assert.deepEqual([...stillEn.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
   assert.match(await read('README.md'), /English-only setup/)
   assert.match(await read('README.md'), /demo-en\.gif/)
+  const issueForm = await read('.github/ISSUE_TEMPLATE/bug_report.yml')
+  for (const id of ['word', 'language', 'version', 'expected', 'actual', 'steps']) {
+    assert.match(issueForm, new RegExp(`id: ${id}`))
+  }
+  assert.match(issueForm, /Word or phrase/)
+  assert.match(issueForm, /SpellKit version/)
+  assert.match(issueForm, /Expected behavior/)
+  assert.match(issueForm, /Actual behavior/)
+  assert.match(await read('README.md'), /Report an issue/)
+  assert.match(await read('README.ru.md'), /Сообщите об ошибке/)
 })
 
 test('the tokenizer separates Russian and English words and ignores mixed-script tokens', () => {

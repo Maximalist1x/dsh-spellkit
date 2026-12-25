@@ -50,6 +50,14 @@ highlighted completion. Autocomplete and T9 can be enabled at the same time.
 The same five PNGs are declared for the Plugin Market storefront in
 [`screenshots.json`](screenshots.json), beside the npm package manifest.
 
+## Feedback
+
+Found a word that should not be flagged, a typo that was missed, or a T9
+correction that is wrong?
+[Report an issue](https://github.com/Maximalist1x/dsh-spellkit/issues/new/choose)
+and include the word, language, SpellKit version (Plugins → SpellKit), what you
+expected and what happened.
+
 ## Install
 
 The bundle is a DSH plugin package named **`dsh-spellkit`**. Repository:
