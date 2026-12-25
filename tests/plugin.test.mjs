@@ -30,7 +30,7 @@ async function makeEngine(language, extraWords = []) {
 test('package, patch and display metadata use the SpellKit name', async () => {
   const pkg = JSON.parse(await read('package.json'))
   assert.equal(pkg.name, 'dsh-spellkit')
-  assert.equal(pkg.version, '3.0.0')
+  assert.equal(pkg.version, '3.0.1')
   assert.equal(pkg.repository.url, 'git+https://github.com/Maximalist1x/dsh-spellkit.git')
 
   const patch = await read('cordis.patch.yml')
@@ -48,6 +48,24 @@ test('package, patch and display metadata use the SpellKit name', async () => {
   assert.match(icon, /stroke="#3f7bd9"/, 'plugin icon uses the blue accent of the other plugins')
   assert.doesNotMatch(icon, /#6b7280|#8b93a1/, 'old grey icon strokes are gone')
   assert.notEqual((await read('README.md')).indexOf('# SpellKit'), -1)
+})
+
+test('Plugin Market screenshots and raster icons are present and listed', async () => {
+  const pkg = JSON.parse(await read('package.json'))
+  assert.equal(pkg.files.includes('screenshots.json'), true)
+  const manifest = JSON.parse(await read('screenshots.json'))
+  assert.ok(Array.isArray(manifest))
+  assert.equal(manifest.length, 5)
+  for (const path of manifest) {
+    assert.match(path, /^assets\/screenshots\/.+\.png$/)
+    const bytes = await readFile(new URL(path, packageUrl))
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], path)
+    assert.ok(bytes.length > 10_000, path)
+  }
+  for (const path of ['assets/icon-180.png', 'assets/icon-360.png']) {
+    const bytes = await readFile(new URL(path, packageUrl))
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], path)
+  }
 })
 
 test('the tokenizer separates Russian and English words and ignores mixed-script tokens', () => {

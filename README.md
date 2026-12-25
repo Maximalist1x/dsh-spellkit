@@ -1,5 +1,7 @@
 # SpellKit
 
+<p align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/icon-180.png" alt="SpellKit icon" width="96"></p>
+
 **SpellKit** is a DeepSeek Harness bundle that checks **Russian and English**
 spelling in the chat transcript and in the message input. A misspelled word gets
 **only a red wavy underline** — there is no coloured background behind it.
@@ -18,6 +20,27 @@ message input.
 Two more optional **autocomplete** switches (also off by default) show a small
 list of likely words after three typed letters and let Enter or Tab accept the
 highlighted completion. Autocomplete and T9 can be enabled at the same time.
+
+## UI previews
+
+<p align="center"><em>Illustrative UI previews — not captures of a specific DSH window.</em></p>
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/screenshots/01-chat-en.png" alt="English spell-check menu over a chat message with underlined typos"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/screenshots/02-chat-ru.png" alt="Russian spell-check menu over a chat message with underlined typos"></td>
+</tr>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/screenshots/03-autocomplete.png" alt="Autocomplete popup above the message input"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/screenshots/04-status.png" alt="Ctrl+Alt+V status card showing every option"></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="https://raw.githubusercontent.com/Maximalist1x/dsh-spellkit/main/assets/screenshots/05-settings.png" alt="SpellKit settings page with six switches and configurable hotkeys" width="720"></td>
+</tr>
+</table>
+
+The same five PNGs are declared for the Plugin Market storefront in
+[`screenshots.json`](screenshots.json), beside the npm package manifest.
 
 ## Install
 
